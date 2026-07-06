@@ -5,69 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Sweety ❤️</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
 body{
+margin:0;
 font-family:Arial,sans-serif;
-height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ff5fa2,#ffd6e8,#fff);
 overflow:hidden;
-background:linear-gradient(135deg,#ff5fa2,#ffd6e7,#fff0f6);
 }
 .card{
-background:rgba(255,255,255,.92);
-padding:40px;
-border-radius:24px;
-max-width:720px;
+background:rgba(255,255,255,.94);
+padding:35px;
+border-radius:20px;
 text-align:center;
-box-shadow:0 10px 30px rgba(0,0,0,.18);
+max-width:700px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+z-index:2;
 }
-h1{font-size:42px;color:#e91e63;margin-bottom:15px}
-p{font-size:20px;color:#444;line-height:1.7}
-.btn{
-display:inline-block;
-margin-top:25px;
+h1{color:#e91e63}
+p{font-size:18px;line-height:1.7}
+button{
 padding:14px 28px;
+border:none;
+border-radius:30px;
 background:#e91e63;
 color:#fff;
-text-decoration:none;
-border-radius:30px;
-font-weight:bold;
+font-size:18px;
+cursor:pointer;
 }
-.heart{
+#popup{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.65);
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+.box{
+background:#fff;
+padding:30px;
+border-radius:20px;
+max-width:420px;
+text-align:center;
+animation:zoom .4s ease;
+}
+.bigheart{font-size:80px;animation:beat 1s infinite;}
+@keyframes beat{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.2)}
+}
+@keyframes zoom{
+from{transform:scale(.5);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+.fall{
 position:absolute;
-font-size:24px;
-animation:fall linear infinite;
-opacity:.7;
+color:#ff2d75;
+animation:drop linear infinite;
 }
-@keyframes fall{
-0%{transform:translateY(-10vh)}
-100%{transform:translateY(110vh)}
+@keyframes drop{
+from{transform:translateY(-10vh)}
+to{transform:translateY(110vh)}
 }
 </style>
 </head>
 <body>
 <script>
-for(let i=0;i<40;i++){
- let h=document.createElement('div');
- h.className='heart';
- h.innerHTML='❤️';
- h.style.left=Math.random()*100+'vw';
- h.style.animationDuration=(4+Math.random()*5)+'s';
- h.style.animationDelay=(Math.random()*5)+'s';
- document.body.appendChild(h);
+for(let i=0;i<50;i++){
+let h=document.createElement('div');
+h.className='fall';
+h.innerHTML='❤';
+h.style.left=Math.random()*100+'vw';
+h.style.top='-10px';
+h.style.fontSize=(12+Math.random()*25)+'px';
+h.style.animationDuration=(3+Math.random()*5)+'s';
+h.style.animationDelay=(Math.random()*5)+'s';
+document.body.appendChild(h);
+}
+function openLove(){
+document.getElementById('popup').style.display='flex';
+}
+function closeLove(){
+document.getElementById('popup').style.display='none';
 }
 </script>
 
 <div class="card">
 <h1>Dear Sweety ❤️</h1>
 <p>
-Some people come into our lives and quietly make everything brighter.<br><br>
-I don't know what tomorrow brings, but today I simply want to say:
-<b>You are special, your smile is beautiful, and I wish you endless happiness.</b>
+Some people make life beautiful just by being in it.<br>
+May your smile always stay the same. 🌹
 </p>
-<a class="btn" href="#">With Love ❤️</a>
+<button onclick="openLove()">With Love ❤️</button>
+</div>
+
+<div id="popup" onclick="closeLove()">
+<div class="box" onclick="event.stopPropagation()">
+<div class="bigheart">❤️</div>
+<h2>For You, Sweety</h2>
+<p>
+Every heartbeat carries a silent wish for your happiness.<br><br>
+✨ Keep smiling, keep shining. ✨<br>
+— Arjun ❤️
+</p>
+<button onclick="closeLove()">Close</button>
+</div>
 </div>
 
 </body>
